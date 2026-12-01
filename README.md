@@ -10,10 +10,10 @@ trackers**. Works with JavaScript disabled.
 ```
 website/
   index.html      Landing page (one feature per band + JSON-LD + optional notify)
-  privacy.html    Privacy Policy (shell — paste content in)
-  terms.html      Terms of Use (shell — paste content in)
+  privacy.html    Privacy Policy (generated from the app's Markdown, see below)
+  terms.html      Terms of Service (generated from the app's Markdown, see below)
   support.html    Support / contact + FAQ
-  404.html        Friendly styled 404 (GitHub Pages serves it automatically)
+  404.html        Friendly styled 404 (Vercel serves it for unknown paths)
   robots.txt      Allow all + sitemap pointer
   sitemap.xml     index / support / privacy / terms
   style.css       Shared theme, light only (the app's ContrastPalette colours and washes)
@@ -22,6 +22,7 @@ website/
     app-store-badge-black.svg / -white.svg  Apple's official badge, for launch (see the comment in index.html)
     README.txt      What to add / swap before launch
   README.md       This file
+  vercel.json     Security headers and the /support rewrite
 ```
 
 All pages are static HTML/CSS, work with JavaScript disabled, and carry a
@@ -36,35 +37,31 @@ run a tiny static server from the `website/` folder:
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-## Deploy to GitHub Pages (free)
+## How the site is deployed
 
-1. Create a new GitHub repository (e.g. `improva-site`). This is a
-   separate project from the iOS app — do not add it to the app repo.
-2. Put the site at the repo root (or in a `/docs` folder). If you want the repo
-   root served, move the contents of `website/` to the repo root; if you prefer
-   `/docs`, copy `website/` to `docs/`.
-3. Commit and push:
-   ```bash
-   git init
-   git add .
-   git commit -m "Improva launch site"
-   git branch -M main
-   git remote add origin git@github.com:<you>/improva-site.git
-   git push -u origin main
-   ```
-4. In the repo: **Settings → Pages**. Under "Build and deployment", set
-   **Source: Deploy from a branch**, pick **Branch: `main`** and the folder
-   (**`/root`** or **`/docs`** to match step 2). Save.
-5. Wait ~1 minute. Your site is live at
-   `https://<you>.github.io/improva-site/`.
+improva.fit is served by Vercel from its own GitHub repository,
+`aptutoringvictoria/improva-site` (Vercel project `improva-site`, branch `main`,
+static, no build step; domains improva.fit and www.improva.fit). GitHub Pages on
+that repo is switched off.
 
-### Custom domain (later)
+This folder in the app repo is the master copy. To publish a change:
 
-When you have a domain: in **Settings → Pages → Custom domain**, enter it and
-save (this adds a `CNAME` file). Then create a DNS record at your registrar —
-a `CNAME` to `<you>.github.io` for a subdomain like `www`, or the four GitHub
-Pages `A` records for an apex domain. Tick **Enforce HTTPS** once the
-certificate is issued.
+1. Copy the contents of this folder (everything except `.claude-flow`),
+   including `vercel.json`, into a local clone of `improva-site`.
+2. Commit there and push `main`. Vercel deploys it automatically.
+3. Run `scripts/check_live_site.sh` from the app repo: it fetches every page
+   and asset from improva.fit and fails on any difference from this folder.
+
+`vercel.json` sets the security headers (a Content-Security-Policy with
+`default-src 'none'`, HSTS and the rest) and rewrites `/support` to
+`support.html`, the address the Privacy Policy gives for EU and UK
+representatives. Because of that CSP, pages can't use inline styles or
+scripts, or load anything from another origin.
+
+`privacy.html` and `terms.html` are generated: their `doc-content` bodies come
+from `FitnessLocker/Resources/PRIVACY_POLICY.md` and `TERMS_OF_SERVICE.md` via
+`pandoc -f markdown -t html --wrap=none` (see `CLAUDE_REFERENCE.md` section 24).
+Never edit them by hand; `HostedLegalParityTests` fails on any drift.
 
 ## Find-replace TODO list (before launch)
 
@@ -90,9 +87,9 @@ Everything not yet finalised is a clearly-marked placeholder. Search the whole
    Store" text in `index.html` with Apple's official badge: the markup is
    already there, commented out under it, and the badge files are in
    `assets/`. Put the App Store URL in its `href`.
-6. **Legal copy.** Paste the finalised Privacy Policy and Terms drafts into the
-   `<!-- CONTENT: … -->` blocks in `privacy.html` / `terms.html`, and set the
-   "Last updated: [DATE]" line on each.
+6. **Legal copy - DONE.** `privacy.html` / `terms.html` are generated from the
+   app's Markdown (see "How the site is deployed"); move each page's
+   "Last updated" line and its `sitemap.xml` `lastmod` with the effective date.
 7. **Optional — notify at launch.** `index.html` has a "Get notified at launch"
    section using a `mailto:` (no backend). To collect emails instead, uncomment
    the Formspree `<form>` and set a real form ID, or delete the section. No
