@@ -16,8 +16,11 @@ WHAT IS HERE
 
   Homepage screens (webp, real captures from design_capture/wraps-after/
   pro-light/ unless noted, framed or cropped as compose.py does; sized for 2x):
-  hero-tiles.webp          The six fortnight-overview tiles (hero).
-  blocking-toggle.webp     The Enable app blocking switch (lock band).
+  hero-tiles.webp          The six fortnight-overview tiles (hero). Recaptured
+                           5 Dec 2026 from screenshots/store-2026-12/captures/
+                           fortnight-overview.png (the "App lock" tile).
+  blocking-toggle.webp     The "Enable the app lock" switch (lock band), from
+                           the same set's settings-app-blocking.png.
   lock-card.webp           Home's Apps locked card, from
                            design/swap-plates-pr-locked/home-locked-card.png.
   done-card.webp           Home with today's workout Done (lock band).
