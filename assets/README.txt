@@ -27,9 +27,13 @@ WHAT IS HERE
   spare-key-card.webp      The top of the Spare Key screen (Spare Key band).
   coach-intake.webp        Running coach setup (training band, behind).
   coach-plan.webp          Running plan preview (training band, in front).
-  micronutrients.webp      Home micronutrients, cleaned as compose.py's
-                           clean_micro(); the top of the phone only, because
-                           the band's edge crops the rest.
+  micronutrients.webp      Home's "Vitamins and minerals" card. Recut 5 Dec
+                           2026 (FIX_8) from screenshots/store-2026-12/
+                           captures/P6_micronutrients.png: cleaned as that
+                           folder's work/compose.py clean_micro() does, the
+                           card's rounded top put back, phone(shot, 707), the
+                           top 1010 px only (739 x 1010), because the band's
+                           edge crops the rest.
   meal-week.webp           The meal week (meal-plan band, in front).
   shopping-list.webp       The shopping list (meal-plan band, behind).
 
