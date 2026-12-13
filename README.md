@@ -79,10 +79,10 @@ Everything not yet finalised is a clearly-marked placeholder. Search the whole
 3. **Brand assets — DONE.** The real app icon (`logo.png`, `favicon.png`,
    `apple-touch-icon.png`) and the share image (`og-image.png`, redrawn in the
    new look 2026-11) are in. The generated placeholder SVGs were removed.
-4. **Screens - DONE.** The homepage uses the Nov 2026 captures: `hero-tiles`, `blocking-toggle`,
+4. **Screens - DONE.** The homepage uses the Dec 2026 captures: `hero-tiles`, `blocking-toggle`,
    `lock-card`, `done-card`, `spare-key-card`, `coach-intake`, `coach-plan`, `micronutrients`,
-   `meal-week`, `shopping-list` (all `.webp`; see assets/README.txt). A paired-state Spare Key
-   capture can replace `spare-key-card.webp` later.
+   `meal-week`, `shopping-list` (all `.webp`; see assets/README.txt). `spare-key-card.webp` is
+   the paired state ("Spare Key lock on").
 5. **App Store link.** Once the app is live, replace the "Coming to the App
    Store" text in `index.html` with Apple's official badge: the markup is
    already there, commented out under it, and the badge files are in
